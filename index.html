@@ -1,185 +1,879 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sabraf Official</title>
-    <style>
-        :root {
-            --bg-color: #0b0b0b;
-            --text-color: #ffffff;
-            --gold: #d4af37;
-            --surface-color: #1a1a1a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>SABRAF | Premium Clothing</title>
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-        .container {
-            width: 90%;
-            max-width: 450px;
-            text-align: center;
-            padding: 2rem;
-            box-sizing: border-box;
-            background: var(--surface-color);
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            border: 1px solid #333;
-        }
+:root {
+  --gold:#d8a83e;
+  --gold2:#f4d58a;
+  --bg:#0b0b0b;
+  --line:#ffffff20;
+}
 
-        .logo-container {
-            margin-bottom: 1.5rem;
-        }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f7f4ee;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
 
-        .logo-container img {
-            max-width: 220px;
-            height: auto;
-        }
+nav{
+ min-height:85px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line)
+}
+.brand img{width:164px;height:76px;object-fit:contain}
+.navlinks{display:flex;gap:26px;color:#c7c1b6;font-size:13px}
+.navlinks a:hover{color:var(--gold2)}
 
-        /* Clothing Animation Slider */
-        .promo-slider {
-            width: 100%;
-            height: 180px;
-            overflow: hidden;
-            position: relative;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            background: #111;
-        }
+.statsbar{
+ display:grid;grid-template-columns:1fr 1fr 1.3fr;
+ gap:12px;margin:18px auto;padding:17px;
+ border:1px solid #d8a83e55;border-radius:7px;
+ background:linear-gradient(100deg,#21190d,#111,#21190d)
+}
+.stat{text-align:center}
+.stat strong{display:block;color:var(--gold2);font:600 26px 'Playfair Display'}
+.stat span{font-size:10px;color:#aaa;letter-spacing:.12em;text-transform:uppercase}
 
-        .slider-track {
-            display: flex;
-            width: 300%;
-            height: 100%;
-            animation: slide 9s infinite ease-in-out;
-        }
+.benefit{
+ margin:25px auto 45px;padding:19px 22px;text-align:center;
+ border:1px solid #d8a83e88;
+ background:linear-gradient(100deg,#201707,#12100c,#201707);
+ border-radius:6px;color:#e8d7b3;line-height:1.65
+}
+.benefit strong{color:#f5d78c}
 
-        .slide {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            color: var(--gold);
-            font-weight: 700;
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0.8) 100%);
-        }
+.hero{
+ min-height:550px;display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:40px;padding:55px 0 75px
+}
+.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+h1{font:600 clamp(44px,6vw,76px)/1.05 'Playfair Display';margin:22px 0 18px}
+h1 em{color:var(--gold2);font-style:normal}
+.lead{color:#b9b4aa;line-height:1.85;max-width:510px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
 
-        @keyframes slide {
-            0% { transform: translateX(0%); }
-            33% { transform: translateX(0%); }
-            35% { transform: translateX(-33.33%); }
-            68% { transform: translateX(-33.33%); }
-            70% { transform: translateX(-66.66%); }
-            98% { transform: translateX(-66.66%); }
-            100% { transform: translateX(0%); }
-        }
+.btn{
+ border:0;cursor:pointer;border-radius:4px;padding:15px 23px;
+ font-weight:700;font-size:12px;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary{background:linear-gradient(110deg,#b98221,#f0d18a);color:#17120a}
+.secondary{background:transparent;border:1px solid #ffffff40;color:#eee}
 
-        .links-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
+.heroart{
+ min-height:420px;display:grid;place-items:center;
+ border:1px solid #ffffff16;border-radius:8px;
+ background:linear-gradient(145deg,#ffffff0b,#ffffff02);overflow:hidden
+}
+.heroart img{width:98%;max-width:560px;object-fit:contain;filter:drop-shadow(0 0 24px #e6c36c66)}
 
-        .btn {
-            display: block;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-color);
-            text-decoration: none;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            letter-spacing: 0.05rem;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
+.section{padding:75px 0;border-top:1px solid var(--line)}
+.sectionhead{text-align:center;margin-bottom:38px}
+.sectionhead h2{font:600 38px 'Playfair Display'}
+.sectionhead p{color:#aaa;font-size:14px}
 
-        .btn:hover {
-            background: var(--gold);
-            color: #000;
-            box-shadow: 0 0 15px var(--gold);
-            border-color: var(--gold);
-            transform: translateY(-2px);
-        }
+.socialgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.social{
+ padding:26px;border:1px solid var(--line);border-radius:6px;
+ background:#ffffff06;transition:.25s
+}
+.social:hover{transform:translateY(-4px);border-color:#d8a83e88}
+.social small{color:var(--gold2);letter-spacing:.18em}
+.social h3{font:500 25px 'Playfair Display'}
+.social p{font-size:13px;color:#aaa;line-height:1.6}
 
-        .qr-section {
-            margin-top: 2.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #333;
-        }
+.countdown-section{
+ text-align:center;padding:65px 15px;margin:35px auto;
+ border:1px solid #d8a83e;border-radius:12px;
+ background:radial-gradient(ellipse at center,#382710,#100e0a 70%);
+ box-shadow:0 0 35px #d8a83e22
+}
+.countdown-section h2{
+ font:600 clamp(32px,5vw,55px) 'Playfair Display';
+ color:#f5d58d;margin:18px 0 30px
+}
+.countdown-box{display:flex;justify-content:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap}
+.time-unit{
+ width:clamp(72px,15vw,135px);padding:20px 5px;
+ border:1px solid #e2b84e;border-radius:9px;
+ background:linear-gradient(145deg,#30200c,#090909);
+ animation:goldGlow 2s infinite alternate
+}
+.time-unit strong{
+ display:block;font-size:clamp(27px,5vw,49px);
+ color:#f7d88e;font-variant-numeric:tabular-nums
+}
+.time-unit span{display:block;font-size:10px;color:#aaa;letter-spacing:2px;margin-top:8px}
+@keyframes goldGlow{
+ from{box-shadow:0 0 5px #d8a83e22}
+ to{box-shadow:0 0 22px #d8a83e66}
+}
+.sound-button{
+ margin-top:20px;background:transparent;color:#f5d58d;
+ border:1px solid #d8a83e;border-radius:30px;padding:13px 22px;cursor:pointer
+}
 
-        #qrcode {
-            margin-top: 1rem;
-            display: flex;
-            justify-content: center;
-        }
+.registerbox{
+ max-width:760px;margin:auto;padding:34px;
+ border:1px solid #d8a83e55;border-radius:8px;background:#ffffff08
+}
+form{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+label{display:block;font-size:11px;color:#d6c9ad;margin-bottom:8px;text-transform:uppercase}
+.field.full{grid-column:1/-1}
+input,textarea,select{
+ width:100%;background:#111;border:1px solid #ffffff25;
+ border-radius:4px;padding:14px;color:white;font:14px 'DM Sans'
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:85px;resize:vertical}
+.submitrow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hint{color:#8f8a80;font-size:11px;line-height:1.6}
 
-        #qrcode img {
-            background: #fff;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            max-width: 140px;
-            height: auto;
-        }
-    </style>
-    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js"></script>
+.chartwrap{margin:28px 0 25px;border:1px solid #d8a83e66;border-radius:7px;overflow:hidden;background:#080808}
+.chartwrap img{display:block;width:100%;height:auto}
+.chartcaption{padding:12px 15px;color:#d7c39b;font-size:11px;text-transform:uppercase}
+
+.bottom-stats{
+ display:flex;justify-content:center;align-items:center;gap:12px;
+ padding:14px;color:#777;font-size:10px;letter-spacing:1px;
+ border-top:1px solid #ffffff15
+}
+.bottom-stats strong{color:#d8b76d;font-size:11px}
+.stat-divider{color:#555}
+
+#adminPanel{
+ display:none;margin:25px auto;padding:24px;
+ border:1px solid var(--line);background:#ffffff08;border-radius:6px
+}
+.admin-title{font:600 30px 'Playfair Display';margin-bottom:25px}
+.admin-card{
+ padding:23px;margin-bottom:20px;border:1px solid #d8a83e55;
+ border-radius:8px;background:linear-gradient(145deg,#21190d,#101010)
+}
+.admin-card h3{color:var(--gold2);font:500 22px 'Playfair Display'}
+.admin-card p{color:#aaa;font-size:13px}
+.logo-preview{
+ width:230px;height:125px;display:grid;place-items:center;
+ background:#080808;border:1px solid #d8a83e66;
+ border-radius:8px;margin:20px 0;overflow:hidden
+}
+.logo-preview img{max-width:95%;max-height:95%;object-fit:contain}
+.admin-card input[type=file]{margin:12px 0}
+.admin-card button{margin:6px 5px 6px 0}
+.adminsettings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adminsettings button{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--gold2)}
+
+.admin-login-overlay{
+ position:fixed;inset:0;background:#000e;display:none;
+ place-items:center;padding:20px;z-index:9999
+}
+.admin-login-overlay.show{display:grid}
+.admin-login-box{
+ width:min(400px,100%);padding:35px 25px;text-align:center;
+ border:1px solid #d8a83e;border-radius:10px;
+ background:linear-gradient(145deg,#241b0d,#090909);
+ box-shadow:0 0 35px #d8a83e33
+}
+.admin-login-box h2{color:#f5d58d;font-family:'Playfair Display'}
+.admin-login-box p{color:#aaa;font-size:13px}
+.admin-login-box input{margin:20px 0}
+.admin-login-box button{
+ width:100%;margin:6px 0;padding:14px;border:1px solid #d8a83e;
+ border-radius:5px;background:#d8a83e;color:#111;font-weight:bold;cursor:pointer
+}
+#adminCancelBtn{background:transparent;color:white}
+#loginError{color:#ff7777!important}
+
+.overlay{
+ position:fixed;inset:0;background:#050505ef;display:none;
+ place-items:center;padding:20px;z-index:20
+}
+.overlay.show{display:grid}
+.modal{
+ width:min(520px,100%);text-align:center;padding:42px 30px;
+ border:1px solid #d8a83e88;
+ background:radial-gradient(ellipse at top,#4b351b,#101010 65%);
+ border-radius:8px
+}
+.modal img{width:155px;height:90px;object-fit:contain}
+.modal h2{font:600 34px 'Playfair Display'}
+.modal p{color:#c2b9a8;line-height:1.7}
+
+footer{
+ padding:28px 0;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;color:#777;font-size:11px
+}
+.adminlink{opacity:.5}
+.adminlink:hover{color:var(--gold2);opacity:1}
+
+#toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ background:#f0d18a;color:#16120a;padding:12px 18px;
+ display:none;z-index:10000;border-radius:5px;max-width:90%;text-align:center
+}
+
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .heroart{min-height:300px}
+ .navlinks{display:none}
+ .socialgrid{grid-template-columns:1fr}
+ form{grid-template-columns:1fr}
+ .field.full,.submitrow{grid-column:auto}
+ .statsbar{grid-template-columns:1fr 1fr}
+ .statsbar .stat:last-child{grid-column:1/-1}
+ .adminsettings{grid-template-columns:1fr}
+ .adminsettings button{grid-column:auto}
+ .registerbox{padding:20px}
+ footer{flex-direction:column;gap:12px}
+ .countdown-section{padding:40px 8px}
+ .time-unit{padding:15px 3px}
+ .bottom-stats{font-size:9px;gap:7px}
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
-        <!-- Logo Section with Exact Base64 representation -->
-        <div class="logo-container">
-            <!-- Exact brand logo inline -->
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAH0CAYAAAC5t3c6AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4bXA6bWV0Y2EgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQwIDc5LjE2MDQ1MSwgMjAxNy8wNS8wNi0wMTowODoyMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZVR5cGUjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCBDQyAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RkY4RjgzNzM5NTg3MTFFOEI2M0RDMTc2MkQyOEE2QjUiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RkY4RjgzNzQ5NTg3MTFFOEI2M0RDMTc2MkQyOEE2QjUiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFjZUlEPSJ4bXAuaWlkOkZGOEY4MzcxOTU4NzExRThCNjNEQzE3NjJEMjhBNkI1IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuaWQ6RkY4RjgzNzI5NTg3MTFFOEI2M0RDMTc2MkQyOEE2QjUiLz4gPC9yZGY6RGVzY3c5NTg3MTFFOEI2M0RDMTc2MkQyOEE2QjUiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlRGPiA8L3g6eG1wbWV0YT4gPDw/eHBhY2tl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AQAARAsAAOAMAAAABwEAAIgEAQAACAMAAIAbCgAAkAMCAAD1BwAAAMgCAAD1BAAAAIQQAAAARAcBAADzBAAAIIAAAADgCAAAQCAEAAKgGAQAA9BAAAAB0AwAAALwHAAAwBgAAAGRBAADbBwAAwI4BAACQCAQAABoEAADgDAAAAM8CAAAQQAAAEEMAAIAfCgAAcAMCAADtBwAAAMYBAADtBAAAMEMAAIAfCQAA8AECAAD7BQAAgEAAAAIQAQAAGAcAALAPAAAQAwEAAMAMAQAAdA0AAIBACAAAoAwCAABgBgAAgEAAAAIQAgAAYAYAAKAOAgAAwI4AAACAAwAAbA0AAIAcAgAAUAoAAOAMAgAArAYAAAAMAgAAbAMFAAAgHgAAIDwEAAOQDgAAAAwCAgAMAgAAsAUFAAD4BQAAQCQGAAOQBAAAAAwCAgAMAgAAsAUFAAD4BQAAQCQGAAOBAAAAYEIAADAHAAAQBIEAAAAwHgAArAcFAAD0BwQAAM8BBAAAkEMEAADIQQQAACAbAgAAYEQAADABAAAQQwQAAAAwHgAArAcFAAD4BQQAAO8BBAAAkEsEAADIQQQAACAbAgAAYEYAAOANAgAAIBAEAAAwHgAAfA0GAAAADwAAACQCAgAMAgAAwEYAAOANAgAAIBAEAAAwHgAAfA0GAAAADwAAACQCAgAMAgAAwEYAAOANAgAAIBAEAAAwHgAAfA0GAAAADwAAACQCAgAMAgAAwEYAAOANAgAAoA8GAAAADwQAAAAGAAAAHw==\" alt=\"Sabraf Logo\">
-        </div>
+<header class="wrap">
+<nav>
+<a class="brand" href="#">
+<img class="sabraf-logo" src="sabraf-logo.png" alt="Sabraf Logo">
+</a>
+<div class="navlinks">
+<a href="#about">THE BRAND</a>
+<a href="#connect">CONNECT</a>
+<a href="#register">REGISTRATION</a>
+</div>
+</nav>
+</header>
 
-        <!-- Animated Clothing Promo -->
-        <div class="promo-slider">
-            <div class="slider-track">
-                <div class="slide">Exclusive Hoodies</div>
-                <div class="slide">Luxury Outerwear</div>
-                <div class="slide">Premium Casuals</div>
-            </div>
-        </div>
+<main>
 
-        <!-- Links Section -->
-        <div class="links-container">
-            <a href="https://sabrafbd.com/" class="btn" target="_blank">Official Website</a>
-            <a href="https://www.instagram.com/sabrafbd?knvt=MWV4bDd3NXY1MGltZQ==" class="btn" target="_blank">Instagram</a>
-            <a href="https://www.facebook.com/share/1JWZxLu5J8/" class="btn" target="_blank">Facebook</a>
-        </div>
+<section class="wrap hero" id="about">
+<div>
+<div class="eyebrow">A little celebration for our community</div>
+<h1>Welcome to<br><em>Shopnodanga</em><br>Residential Area.</h1>
+<p class="lead">Discover Sabraf — a clothing brand bringing together considered style, everyday comfort and a premium look.</p>
+<div class="actions">
+<a class="btn primary" href="#connect">EXPLORE SABRAF</a>
+<a class="btn secondary" href="#register">CONTINUE FOR REGISTRATION</a>
+</div>
+</div>
+<div class="heroart">
+<img class="sabraf-logo" src="sabraf-logo.png" alt="Sabraf Logo">
+</div>
+</section>
 
-        <div class="qr-section">
-            <p style="font-size: 0.9rem; color: #888;">Scan to access links</p>
-            <div id="qrcode"></div>
-        </div>
-    </div>
+<div class="wrap benefit">
+<strong>EXCLUSIVE SHOPNODANGA RESIDENT BENEFIT</strong><br>
+Register as a Shopnodanga resident and enjoy
+<strong>FREE DELIVERY FOR LIFE</strong>
+on eligible Sabraf orders. Residence verification and service terms apply.
+</div>
 
-    <script>
-        var qrcode = new QRCode(document.getElementById("qrcode"), {
-            text: window.location.href, 
-            width: 140,
-            height: 140,
-            colorDark : "#000000",
-            colorLight : "#ffffff",
-            correctLevel : QRCode.CorrectLevel.H
-        });
-    </script>
+<section class="countdown-section wrap">
+<div class="eyebrow">Exclusive Community Registration</div>
+<h2>Time Is Running Out</h2>
+<div class="countdown-box">
+<div class="time-unit"><strong id="cdDays">00</strong><span>DAYS</span></div>
+<div class="time-unit"><strong id="cdHours">00</strong><span>HOURS</span></div>
+<div class="time-unit"><strong id="cdMinutes">00</strong><span>MINUTES</span></div>
+<div class="time-unit"><strong id="cdSeconds">00</strong><span>SECONDS</span></div>
+</div>
+<p style="color:#aaa;font-size:12px;letter-spacing:2px">REGISTRATION ENDS 18 DECEMBER 2026 · 11:59 PM</p>
+<button class="sound-button" id="soundToggle" type="button">🔇 ENABLE COUNTDOWN SOUND</button>
+</section>
+
+<section class="section" id="connect">
+<div class="wrap">
+<div class="sectionhead">
+<div class="eyebrow">Stay Connected</div>
+<h2>Find Your Way to Sabraf</h2>
+<p>Choose an official channel to explore the brand.</p>
+</div>
+<div class="socialgrid">
+<a class="social" href="https://sabrafbd.com/" target="_blank" rel="noopener noreferrer">
+<small>01 / OFFICIAL STORE</small><h3>Website ↗</h3>
+<p>Explore the official Sabraf clothing collection.</p>
+</a>
+<a class="social" href="https://www.instagram.com/sabrafbd/" target="_blank" rel="noopener noreferrer">
+<small>02 / INSTAGRAM</small><h3>Instagram ↗</h3>
+<p>Discover our latest fashion collections.</p>
+</a>
+<a class="social" href="https://www.facebook.com/share/1JWZxLu5J8/" target="_blank" rel="noopener noreferrer">
+<small>03 / FACEBOOK</small><h3>Facebook ↗</h3>
+<p>Connect with the Sabraf community.</p>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="register">
+<div class="wrap">
+<div class="sectionhead">
+<div class="eyebrow">Your Order Interest</div>
+<h2>Continue for Registration</h2>
+<p>Share your details and the product you are interested in.</p>
+</div>
+
+<div class="registerbox">
+
+<div class="chartwrap">
+<div class="chartcaption">Sabraf Official Size Guide · Measurements in Inches</div>
+<img src="sabraf-size-chart.png" alt="Sabraf Size Chart">
+</div>
+
+<form id="regForm">
+<div class="field">
+<label>Full Name *</label>
+<input name="name" required placeholder="Enter your full name">
+</div>
+<div class="field">
+<label>Phone Number *</label>
+<input name="phone" required type="tel" placeholder="+880 1XXXXXXXXX">
+</div>
+<div class="field full">
+<label>Full Address *</label>
+<textarea name="address" required placeholder="House, road, area, city"></textarea>
+</div>
+<div class="field">
+<label>Product Name *</label>
+<input name="product" required placeholder="e.g. Oversized Hoodie">
+</div>
+<div class="field">
+<label>Product Size *</label>
+<select name="size" required>
+<option value="">Select Size</option>
+<option>M</option><option>L</option><option>XL</option><option>XXL</option>
+</select>
+</div>
+<div class="field full">
+<label>Product Price (BDT) *</label>
+<input name="price" type="number" min="0" required placeholder="Enter product price">
+</div>
+<div class="submitrow">
+<span class="hint">Please verify your information before submitting.</span>
+<button class="btn primary" type="submit">SUBMIT REGISTRATION →</button>
+</div>
+</form>
+<p class="hint">Sabraf will contact you to confirm your registration and delivery details.</p>
+</div>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPanel" class="wrap">
+<h2 class="admin-title">Sabraf Admin Dashboard</h2>
+
+<div class="admin-card">
+<h3>01. Manage Brand Logo</h3>
+<p>Upload a new logo to replace the current logo throughout this portal.</p>
+<div class="logo-preview">
+<img id="adminLogoPreview" src="sabraf-logo.png" alt="Logo Preview">
+</div>
+<label for="logoUpload">Upload New Logo</label>
+<input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp">
+<div>
+<button class="btn primary" id="saveLogoBtn" type="button">SAVE LOGO EVERYWHERE</button>
+<button class="btn secondary" id="resetLogoBtn" type="button">RESTORE ORIGINAL LOGO</button>
+</div>
+<p class="hint">Maximum upload size: 5 MB. Saved in this browser only.</p>
+</div>
+
+<div class="admin-card">
+<h3>02. Portal Settings</h3>
+<div class="adminsettings">
+<div class="field">
+<label>Starting Registration Count</label>
+<input id="adminBaseCount" type="number" min="0">
+</div>
+<div class="field">
+<label>Registration Deadline</label>
+<input id="adminDeadline" type="datetime-local">
+</div>
+<button class="btn primary" id="saveAdminSettings" type="button">SAVE PORTAL SETTINGS</button>
+</div>
+</div>
+
+<div class="admin-card">
+<h3>03. Customer Registrations</h3>
+<p id="recordCount">Total registrations: 0</p>
+<button class="btn primary" id="exportBtn" type="button">EXPORT CSV</button>
+<div id="records" style="overflow:auto;margin-top:20px"></div>
+</div>
+</section>
+
+</main>
+
+<div class="bottom-stats">
+<span>COMMUNITY REGISTRATIONS: <strong id="registrationCount">57</strong></span>
+<span class="stat-divider">|</span>
+<span>LIVE VIEWERS: <strong id="viewerCount">1</strong></span>
+</div>
+
+<footer class="wrap">
+<span>© <span id="year"></span> SABRAF. All rights reserved.</span>
+<a class="adminlink" href="#" id="adminLink">ADMIN PANEL</a>
+<span>Shopnodanga Community</span>
+</footer>
+
+<div class="overlay show" id="welcome">
+<div class="modal">
+<img class="sabraf-logo" src="sabraf-logo.png" alt="Sabraf">
+<div class="eyebrow">A Special Welcome</div>
+<h2>Congratulations!</h2>
+<p>Welcome to the Shopnodanga Residential Area community. We're delighted to introduce you to Sabraf.</p>
+<button class="btn primary" id="enterBtn" type="button">ENTER SABRAF</button>
+</div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login-overlay" id="adminLogin">
+<div class="admin-login-box">
+<h2>SABRAF ADMIN</h2>
+<p>Authorized Access Only</p>
+<input type="password" id="adminPassword" placeholder="Enter Admin Password">
+<button id="adminLoginBtn" type="button">LOGIN TO DASHBOARD</button>
+<button id="adminCancelBtn" type="button">CANCEL</button>
+<p id="loginError"></p>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+const ORIGINAL_LOGO = 'sabraf-logo.png';
+const LOGO_KEY = 'sabraf_custom_logo';
+const ADMIN_PASSWORD = 'tamimiut';
+const DEFAULT_DEADLINE = '2026-12-18T23:59';
+
+$('#year').textContent = new Date().getFullYear();
+
+/* STORAGE */
+
+function getSettings(){
+ try{return JSON.parse(localStorage.getItem('sabraf_settings')||'{}')}
+ catch(e){return {}}
+}
+
+function getRegistrations(){
+ try{return JSON.parse(localStorage.getItem('sabraf_registrations')||'[]')}
+ catch(e){return []}
+}
+
+function getBaseCount(){
+ const n=Number(getSettings().baseCount);
+ return Number.isFinite(n)&&n>=0?n:57;
+}
+
+/* TOAST */
+
+function toast(message){
+ const el=$('#toast');
+ el.textContent=message;
+ el.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display='none',3500);
+}
+
+/* LOGO MANAGEMENT */
+
+let selectedLogo=null;
+
+function updateAllLogos(logo){
+ document.querySelectorAll('.sabraf-logo').forEach(img=>img.src=logo);
+ $('#adminLogoPreview').src=logo;
+}
+
+function loadSavedLogo(){
+ const saved=localStorage.getItem(LOGO_KEY);
+ if(saved)updateAllLogos(saved);
+}
+loadSavedLogo();
+
+$('#logoUpload').addEventListener('change',function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)){
+  toast('Please select PNG, JPG or WEBP image.');
+  this.value='';
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  toast('Image must be smaller than 5 MB.');
+  this.value='';
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(event){
+  const image=new Image();
+
+  image.onload=function(){
+   const max=700;
+   const scale=Math.min(1,max/Math.max(image.width,image.height));
+   const canvas=document.createElement('canvas');
+
+   canvas.width=Math.max(1,Math.round(image.width*scale));
+   canvas.height=Math.max(1,Math.round(image.height*scale));
+
+   canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+   selectedLogo=canvas.toDataURL('image/webp',0.85);
+   $('#adminLogoPreview').src=selectedLogo;
+   toast('Logo preview ready. Click Save.');
+  };
+
+  image.onerror=()=>toast('Could not read this image.');
+  image.src=event.target.result;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+$('#saveLogoBtn').onclick=function(){
+ if(!selectedLogo){toast('Please select a logo first.');return}
+
+ try{
+  localStorage.setItem(LOGO_KEY,selectedLogo);
+  updateAllLogos(selectedLogo);
+  selectedLogo=null;
+  $('#logoUpload').value='';
+  toast('Logo updated successfully!');
+ }catch(e){
+  toast('Storage full. Try a smaller image.');
+ }
+};
+
+$('#resetLogoBtn').onclick=function(){
+ if(!confirm('Restore original Sabraf logo?'))return;
+ localStorage.removeItem(LOGO_KEY);
+ selectedLogo=null;
+ $('#logoUpload').value='';
+ updateAllLogos(ORIGINAL_LOGO);
+ toast('Original logo restored.');
+};
+
+/* WELCOME SOUND */
+
+function playWelcomeSound(){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  [523.25,659.25,783.99,1046.5].forEach((freq,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   const start=ctx.currentTime+i*.13;
+   osc.frequency.value=freq;
+   osc.type='sine';
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(.12,start+.03);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.45);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(start);
+   osc.stop(start+.48);
+  });
+ }catch(e){}
+}
+
+$('#enterBtn').onclick=function(){
+ $('#welcome').classList.remove('show');
+ playWelcomeSound();
+};
+
+/* COUNTDOWN */
+
+function deadlineTime(){
+ const deadline=getSettings().deadline||DEFAULT_DEADLINE;
+ return new Date(deadline+':00+06:00').getTime();
+}
+
+let soundEnabled=false;
+let soundContext=null;
+let previousSecond=-1;
+
+function playTick(){
+ if(!soundEnabled)return;
+ try{
+  if(!soundContext)soundContext=new(window.AudioContext||window.webkitAudioContext)();
+  if(soundContext.state==='suspended')soundContext.resume();
+
+  const osc=soundContext.createOscillator();
+  const gain=soundContext.createGain();
+  osc.type='sine';
+  osc.frequency.value=880;
+  gain.gain.setValueAtTime(.05,soundContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,soundContext.currentTime+.09);
+  osc.connect(gain);
+  gain.connect(soundContext.destination);
+  osc.start();
+  osc.stop(soundContext.currentTime+.1);
+ }catch(e){}
+}
+
+function updateCountdown(){
+ const remaining=Math.max(0,deadlineTime()-Date.now());
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor(remaining%86400000/3600000);
+ const minutes=Math.floor(remaining%3600000/60000);
+ const seconds=Math.floor(remaining%60000/1000);
+
+ $('#cdDays').textContent=String(days).padStart(2,'0');
+ $('#cdHours').textContent=String(hours).padStart(2,'0');
+ $('#cdMinutes').textContent=String(minutes).padStart(2,'0');
+ $('#cdSeconds').textContent=String(seconds).padStart(2,'0');
+
+ if(remaining<=0){
+  $('#countdown').textContent='CLOSED';
+ }
+
+ if(seconds!==previousSecond&&remaining>0)playTick();
+ previousSecond=seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+$('#soundToggle').onclick=async function(){
+ soundEnabled=!soundEnabled;
+
+ if(soundEnabled){
+  try{
+   soundContext=new(window.AudioContext||window.webkitAudioContext)();
+   await soundContext.resume();
+   this.textContent='🔊 COUNTDOWN SOUND ON';
+   playTick();
+  }catch(e){
+   soundEnabled=false;
+   this.textContent='🔇 SOUND UNAVAILABLE';
+  }
+ }else{
+  this.textContent='🔇 ENABLE COUNTDOWN SOUND';
+ }
+};
+
+/* REGISTRATION */
+
+$('#regForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ if(Date.now()>deadlineTime()){
+  toast('Registration is now closed.');
+  return;
+ }
+
+ const data=Object.fromEntries(new FormData(this));
+ data.createdAt=new Date().toLocaleString();
+
+ const registrations=getRegistrations();
+ registrations.push(data);
+
+ try{
+  localStorage.setItem('sabraf_registrations',JSON.stringify(registrations));
+  this.reset();
+  updateStats();
+
+  if($('#adminPanel').style.display==='block')renderAdmin();
+
+  toast('Thank you! Your registration has been saved.');
+ }catch(e){
+  toast('Unable to save. Browser storage is full.');
+ }
+});
+
+/* STATISTICS */
+
+function updateStats(){
+ const total=getBaseCount()+getRegistrations().length;
+ $('#registrationCount').textContent=total.toLocaleString();
+
+ const settings=getSettings();
+ const deadline=deadlineTime();
+ const remaining=Math.max(0,deadline-Date.now());
+
+ if(remaining===0){
+  $('#countdown').textContent='CLOSED';
+ }
+}
+
+updateStats();
+setInterval(updateStats,2000);
+
+/* LIVE VIEWERS - SAME BROWSER PREVIEW */
+
+const viewerTab=Math.random().toString(36).slice(2);
+const viewerKey='sabraf_active_tabs';
+
+function updateViewers(){
+ let tabs={};
+ try{tabs=JSON.parse(localStorage.getItem(viewerKey)||'{}')}catch(e){}
+
+ const now=Date.now();
+ tabs[viewerTab]=now;
+
+ Object.keys(tabs).forEach(id=>{
+  if(now-tabs[id]>20000)delete tabs[id];
+ });
+
+ localStorage.setItem(viewerKey,JSON.stringify(tabs));
+ $('#viewerCount').textContent=Math.max(1,Object.keys(tabs).length);
+}
+
+updateViewers();
+setInterval(updateViewers,7000);
+
+window.addEventListener('pagehide',()=>{
+ try{
+  const tabs=JSON.parse(localStorage.getItem(viewerKey)||'{}');
+  delete tabs[viewerTab];
+  localStorage.setItem(viewerKey,JSON.stringify(tabs));
+ }catch(e){}
+});
+
+/* ADMIN LOGIN */
+
+$('#adminLink').onclick=function(e){
+ e.preventDefault();
+ $('#adminLogin').classList.add('show');
+ $('#adminPassword').value='';
+ $('#loginError').textContent='';
+};
+
+$('#adminCancelBtn').onclick=function(){
+ $('#adminLogin').classList.remove('show');
+};
+
+$('#adminLoginBtn').onclick=function(){
+ if($('#adminPassword').value===ADMIN_PASSWORD){
+  $('#adminLogin').classList.remove('show');
+  $('#adminPanel').style.display='block';
+  renderAdmin();
+  $('#adminPanel').scrollIntoView({behavior:'smooth'});
+  toast('Welcome to Sabraf Admin Dashboard!');
+ }else{
+  $('#loginError').textContent='Incorrect password. Try again.';
+ }
+};
+
+$('#adminPassword').addEventListener('keydown',e=>{
+ if(e.key==='Enter')$('#adminLoginBtn').click();
+});
+
+/* ADMIN TABLE */
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function renderAdmin(){
+ const registrations=getRegistrations();
+
+ $('#adminBaseCount').value=getBaseCount();
+ $('#adminDeadline').value=getSettings().deadline||DEFAULT_DEADLINE;
+ $('#recordCount').textContent='Total registrations: '+registrations.length;
+
+ const columns=['name','phone','address','product','size','price','createdAt'];
+
+ if(!registrations.length){
+  $('#records').innerHTML='<p style="color:#aaa">No registrations available.</p>';
+  return;
+ }
+
+ let html='<table><thead><tr>';
+ columns.forEach(c=>html+='<th>'+escapeHTML(c)+'</th>');
+ html+='</tr></thead><tbody>';
+
+ registrations.forEach(record=>{
+  html+='<tr>';
+  columns.forEach(c=>html+='<td>'+escapeHTML(record[c])+'</td>');
+  html+='</tr>';
+ });
+
+ html+='</tbody></table>';
+ $('#records').innerHTML=html;
+}
+
+/* ADMIN SETTINGS */
+
+$('#saveAdminSettings').onclick=function(){
+ const count=Number($('#adminBaseCount').value);
+ const deadline=$('#adminDeadline').value;
+
+ if(!Number.isFinite(count)||count<0||!deadline){
+  toast('Please enter valid settings.');
+  return;
+ }
+
+ const parsed=new Date(deadline+':00+06:00');
+ if(Number.isNaN(parsed.getTime())){
+  toast('Invalid deadline.');
+  return;
+ }
+
+ try{
+  localStorage.setItem('sabraf_settings',JSON.stringify({
+   baseCount:count,
+   deadline:deadline
+  }));
+
+  updateStats();
+  updateCountdown();
+  toast('Portal settings saved successfully!');
+ }catch(e){
+  toast('Could not save settings.');
+ }
+};
+
+/* CSV EXPORT */
+
+$('#exportBtn').onclick=function(){
+ const registrations=getRegistrations();
+
+ if(!registrations.length){
+  toast('No records available.');
+  return;
+ }
+
+ const columns=['name','phone','address','product','size','price','createdAt'];
+
+ const csv=[
+  columns.join(','),
+  ...registrations.map(record=>columns.map(key=>
+   '"'+String(record[key]??'').replace(/"/g,'""')+'"'
+  ).join(','))
+ ].join('\r\n');
+
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+
+ link.href=url;
+ link.download='Sabraf-Registrations.csv';
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ URL.revokeObjectURL(url);
+
+ toast('CSV exported successfully!');
+};
+
+</script>
 </body>
 </html>
